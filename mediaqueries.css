@@ -1,6 +1,15 @@
+/* NEW: common 13" laptop range (e.g. 1440x900, 1512x982 CSS pixels) */
+@media screen and (max-width: 1600px) {
+    #profile {
+        gap: 4rem;
+    }
+}
+
+
 @media screen and (max-width: 1200px) {
     #profile {
-        height: 83vh;
+        min-height: 83vh;
+        height: auto;
         margin-bottom: 6rem;
     }
     .about-containers {
@@ -16,7 +25,8 @@
     #hamburger-nav {
         display: flex;
     }
-    #experience, .experience-deails-container {
+    /* FIX: "deails" typo corrected to "details" */
+    #experience, .experience-details-container {
         margin-top: 2rem
     }
     #profile, 
@@ -28,7 +38,8 @@
     }
     section,
     .section-container {
-        height: fit-content; 
+        height: auto;
+        min-height: auto;
     }
     section {
         margin: 0 5%;
@@ -46,10 +57,11 @@
 /* media queries for phone display*/
 @media screen and (max-width: 600px) {
     #contact, footer {
-        height: 40vh;
+        min-height: 40vh;
     }
     #profile {
-        height: 83vh;
+        min-height: 83vh;
+        height: auto;
         margin-bottom: 0;
     }
     .polaroid {

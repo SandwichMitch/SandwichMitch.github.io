@@ -112,7 +112,7 @@ a:hover {
     color:grey;
     text-decoration: underline;
     text-underline-offset: 1rem;
-    text-decoration-color: rg(181, 181, 181);
+    text-decoration-color: rgb(181, 181, 181);
 }
 
 .logo {
@@ -149,7 +149,7 @@ a:hover {
     width: 100%;
     height: 2px;
     background-color: black;
-    transition: all 0.3 ease-in-out;
+    transition: all 0.3s ease-in-out;
 }
 
 .menu-links {
@@ -160,7 +160,8 @@ a:hover {
     width: fit-content;
     max-height: 0;
     overflow: hidden;
-    transition: all 0.3 ease-in-out;
+    transition: all 0.3s ease-in-out;
+    list-style: none;
 }
 
 .menu-links a {
@@ -170,7 +171,7 @@ a:hover {
     font-size: 1.5rem;
     color: black;
     text-decoration: none;
-    transition: all 0.3 ease-in-out;
+    transition: all 0.3s ease-in-out;
 }
 
 .menu-links li {
@@ -207,12 +208,15 @@ a:hover {
 
 /* SECTIONS */
 
+/* FIX: sections use min-height instead of a fixed height so content can
+   grow instead of overflowing onto the next block on shorter/narrower
+   viewports. Side margins also scale with the viewport. */
 section {
     padding-top: 2vh;
-    height: 96vh;
-    margin: 0 10rem;
+    min-height: 96vh;
+    height: auto;
+    margin: 0 clamp(2rem, 8vw, 10rem);
     box-sizing: border-box;
-    min-height: fit-content;
 }
 
 
@@ -227,7 +231,8 @@ section {
     display: flex;
     justify-content: center;
     gap: 7rem;
-    height: 80vh;
+    min-height: 80vh;
+    height: auto;
     margin-bottom: 5rem;
 }
 
@@ -242,12 +247,6 @@ section {
     white-space: nowrap;
     pointer-events: none; 
     z-index: 1;
-}
-.section__pic-container {
-    display: flex;
-    height: 400px;
-    width: 400px;
-    margin: auto 0;
 }
 
 .polaroid {
@@ -285,6 +284,7 @@ section {
     font-family: BentonSansBlack;
 }
 
+/* FIX: the HTML id now matches (was "socials container" with a space) */
 #socials-container {
     display: flex;
     justify-content: center;
@@ -444,16 +444,18 @@ section {
     text-align: center;
 }
 
-
+/* FIX: removed the fixed height: 80% so the container grows with its content */
 .section-container {
     gap: 4rem;
-    height: 80%;
+    height: auto;
 }
 
 .section__pic-container {
+    display: flex;
     height: 400px;
     width: 400px;
     margin: auto 0;
+    flex-shrink: 0;
 }
 
 /* EXPERIENCE SECTION */
@@ -488,6 +490,14 @@ section {
     display: flex;
     justify-content: center;
     flex-direction: column;
+}
+
+/* FIX: cards wrap into a grid instead of being squeezed side by side
+   (this also covers the three project cards lower down the page) */
+.experience-details-container .about-containers {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    gap: 2rem;
 }
 
 .article-container {
@@ -575,8 +585,8 @@ article .icon {
     font-family: BentonSansBlack;
     font-weight: bold;
     border: rgb(53, 53, 53) 0.1rem solid;
-    color: black;
-    background-color: white;
+    color: white;
+    background-color: black;
     border-color: rgb(163, 163, 163);
     padding: 10px 20px;
     font-size: 16px;
@@ -598,15 +608,17 @@ article .icon {
     transition: max-height 1.5s ease-out, opacity 1.5s ease-out; /* Same duration for reveal and hide */
     margin-bottom: 30px;
   }
+  /* FIX: raised from 3000px so rows don't get clipped when they wrap taller */
   .project-grid-container.expanded {
-    max-height: 3000px; /* Large enough to show the grid */
+    max-height: 8000px;
     opacity: 1; /* Fully visible */
     margin-bottom: 30px;
   }
 
+  /* FIX: minmax(0, 1fr) lets columns shrink below their content width */
   .project-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; /* 6 columns */
+    grid-template-columns: repeat(6, minmax(0, 1fr)); /* 6 columns */
     border: 1px solid #ddd; /* Outer border for the table */
     border-collapse: collapse; /* Ensures proper border rendering */
     margin-top: 10px;
@@ -620,7 +632,8 @@ article .icon {
     padding: 10px;
     text-align: center;
     border-bottom: 1px solid #ddd; /* Row separators */
-    font-size: 1.75vh;
+    /* FIX: was 1.75vh, which shrinks with window height instead of width */
+    font-size: clamp(0.8rem, 1vw, 1.1rem);
     overflow-wrap: break-word; /* Ensures long text breaks to fit within the cell */
   } 
   .project-grid div:not(:nth-child(6n)) {
@@ -636,51 +649,56 @@ article .icon {
     flex-direction: column; /* Stack the thumbnail and project name vertically */
     align-items: center; /* Center the thumbnail and project name horizontally */
   }
+  /* FIX: thumbnails scale down with their column */
   .project-name img {
-    width: 240px;
-    height: 135px;
+    width: 100%;
+    max-width: 240px;
+    height: auto;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
     margin-bottom: 5px;
   }
-  /* CONTACT */
-  
-  #contact {
+
+/* CONTACT */
+/* (the duplicate CONTACT block further down was merged into this one) */
+#contact {
     display: flex;
     justify-content: center;
     flex-direction: column;
-    height: 70vh;
-  }
-  
-  .contact-info-upper-container {
+    min-height: 70vh;
+    height: auto;
+}
+
+.contact-info-upper-container {
     display: flex;
     justify-content: center;
     border-radius: 2rem;
     border: rgb(53, 53, 53) 0.1rem solid;
     border-color: rgb(163, 163, 163);
-    background: (250, 250, 250);
+    background: rgb(250, 250, 250);
     margin: 2rem auto;
     padding: 0.5rem;
-  }
-  
-  .contact-info-container {
+}
+
+.contact-info-container {
     display: flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
     margin: 1rem;
-  }
-  
-  .contact-info-container p {
+}
+
+.contact-info-container p {
     font-size: larger;
-  }
-  
-  .contact-icon {
+}
+
+.contact-icon {
     cursor: default;
-  }
-  
-  .email-icon {
+}
+
+.email-icon {
     height: 2.5rem;
-  }
+}
 
 video {
     width: 100%;
@@ -698,48 +716,9 @@ video {
     transform: translate(-25%, -27.5%);
 }
 
-
-/* CONTACT */
-#contact {
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    height: 70vh;
-}
-
-.contact-info-upper-container {
-    display: flex;
-    justify-content: center;
-    border-radius: 2rem;
-    border: rgb(53, 53, 53) 0.1rem solid;
-    border-color: rgb(163, 163, 163);
-    margin: 2rem auto;
-    padding: 0.5rem;
-}
-
-.contact-info-container {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 05rem;
-    margin: 1rem;
-}
-
-.contact-info-container p {
-    font-size: larger;
-}
-
-.contact-icon {
-    cursor: default;
-}
-
-.email-icon {
-    height: 2.5rem;
-}
-
 /* FOOTER SECTION */
 footer {
-    height: 26vh;
+    min-height: 26vh;
     margin: 0 1rem;
 }
 

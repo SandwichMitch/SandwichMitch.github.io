@@ -29,10 +29,10 @@ function handleButtonClick(button) {
             projectText.textContent = 'Cinematography showreel of my work from the 2024 - 2025 Academic Year.';
             break;
         case 'btnShortFilm':
-            projectText.textContent = 'Dialogueless short film created as my final project for my Cinematography clasas.';
+            projectText.textContent = 'Dialogueless short film I wrote and directed as the final for CTPR 506 Visual Expression taught by Bruce Block. It was a lot of fun focusing on using purely visuals to tell the story, and controlling the principles Bruce taught us to match the story. I particularly enjoyed using the motif of circles and playing with the contrast and affinity of color in this piece!';
             break;
         default:
-            projectText.textContent = 'This is my Editing and VFX reel! This reel highlights some of my favorite works from the past couple of years. I really wanted to highlight my editing style and rhythm with this reel. Some of my favorite techniques are to use digital editing and visual effects techniques to recreate the look of analog or other mediums. As you can see from the beginning of the reel, I created a 50’s film look, as well as a VHS found-footage look for two of my short films that called for a different look than the traditional crisp and sharp digital footage of the cameras I shoot with. These were some of my favorite edits, as it required some thinking outside the box on-set as well as in post on how exactly I could achieve the look I was going for.';
+            projectText.textContent = 'Dialogueless short film I wrote and directed as the final for CTPR 506 Visual Expression taught by Bruce Block. It was a lot of fun focusing on using purely visuals to tell the story, and controlling the principles Bruce taught us to match the story. I particularly enjoyed using the motif of circles and playing with the contrast and affinity of color in this piece!';
     }
      // Update the lastButtonPressed variable
    lastButtonPressed = button;

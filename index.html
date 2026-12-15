@@ -6,7 +6,7 @@
     <title>RL Eye</title>
     <link rel ="stylesheet" href="style.css" />
     <link rel ="stylesheet" href="mediaqueries.css" />
-    <link rel="icon" type="image/x-icon" href="/assets/favicon.png">
+    <link rel="icon" type="image/x-icon" href="./assets/favicon.png">
 </head>
 <body>
     <nav id="desktop-nav">
@@ -28,12 +28,13 @@
                 <span></span>
                 <span></span>
             </div>
-            <div class="menu-links">
+            <!-- FIX: was a div containing li elements; now a proper ul -->
+            <ul class="menu-links">
                 <li><a href="#about" onclick="toggleMenu()">About</a></li>
                 <li><a href="#experience" onclick="toggleMenu()">Experience</a></li>
                 <li><a href="#projects" onclick="toggleMenu()">Projects</a></li>
                 <li><a href="#contact" onclick="toggleMenu()">Contact</a></li>
-            </div>
+            </ul>
         </div>
     </nav>
     <section id ="profile">
@@ -57,7 +58,8 @@
                     CONTACT ME
                 </button>
             </div>
-            <div id="socials container">
+            <!-- FIX: id now uses a hyphen so #socials-container in the CSS applies -->
+            <div id="socials-container">
                 <img 
                 src="./assets/linkedin.png" 
                 alt="My LinkedIn"
@@ -99,8 +101,8 @@
                         class="icon"
                         />
                         <h3 class ="subtitle">Experience</h3>
-                        <p>6+ years - Independent Filmmaking
-                           <br> 3+ years - Software Development & Engineering
+                        <p>8+ years - Independent Filmmaking
+                           <br> 4+ years - Software Development & Engineering
                         </p>
                     </div>
                     <div class="details-container">
@@ -110,12 +112,15 @@
                         id="education-icon"
                         />
                         <h3 class ="subtitle">Education</h3>
-                        <p>Pursuing B.S. in Computational Media
-                          <br>@ Georgia Tech</p>
+                        <p>M.F.A. Candidate Film and Television Production
+                          <br>@ University of Southern California
+                          <br> B.S. Computational Media
+                          <br>@ Georgia Tech
+                        </p>
                     </div>
                 </div>
                 <div class="text-container">
-                    <p>Hey! I’m Ryan, welcome to my page! I am a Chinese-American filmmaker and developer pursuing a degree in Computational Media at Georgia Tech. I combine my education in both the technology and arts to bring the stories of myself, my family, and my community to life. Whether it be through visual effects, video games, development projects, or even this portfolio website, the one thing I prioritize in all my work is the feeling of comfort. Growing up, seeing my stories and my culture represented in some of my all-time favorite shows like <i>Fresh Off The Boat</i> let me know that I wasn’t alone in my struggles, which was especially reassuring when I lived in areas where I felt distant from my roots. When I discovered my talent for telling stories for the screen in middle school, I knew that I wanted my art to have the same resounding message as the pieces I hold dear: “You are not alone in this.” This is a principle I have carried over to development and Software Engineering since enrolling at Georgia Tech and delving deep into the field of computer science. Modular, reusable tools and software designed to improve lives encapsulate that principle perfectly. Whether it be as an artist, a computer scientist, or both, my mission as a person is to make a positive and lasting impact in people’s lives.
+                    <p>Hey! I’m Ryan, welcome to my page! I am a Chinese-American filmmaker and developer pursuing my Masters in Film and Television Production at USC. My undergraduate degree was in Computational Media at Georgia Tech. I combine my education in both the technology and arts to bring the stories of myself, my family, and my community to life. Whether it be through short films, visual effects, video games, development projects, or even this portfolio website, the one thing I prioritize in all my work is the feeling of comfort. Growing up, seeing my stories and my culture represented in some of my all-time favorite shows like <i>Fresh Off The Boat</i> let me know that I wasn’t alone in my struggles, which was especially reassuring when I lived in areas where I felt distant from my roots. When I discovered my talent for telling stories for the screen in middle school, I knew that I wanted my art to have the same resounding message as the pieces I hold dear: “You are not alone in this.” This is a principle I have carried over to development and Software Engineering since my time at Georgia Tech. Whether it be as an artist, a computer scientist, or both, my mission as a person is to make a positive and lasting impact in people’s lives.
                     </p>
                 </div>
             </div>
@@ -131,7 +136,7 @@
                       />
                       <h3 class ="subtitle">Leadership</h3>
                       <p>Georgia Tech Climbing Club President
-                        <br/>Buzz Studios Historian
+                        <br/>Buzz Studios Filmmaking Club Internal Vice President
                       </p>
                   </div>
                   <div class="details-container">
@@ -157,6 +162,7 @@
                       class="about-pic"
                       />
                   </div>
+        </div><!-- FIX: this section-container was never closed -->
         <img 
             src="./assets/arrow.png" 
             alt="Arrow icon" 
@@ -170,39 +176,28 @@
         <div class="experience-details-container">
             <div class="about-containers">
                 <div class="details-containers">
-                    <h2 class="experience-sub-title">Production</h2>
+                    <h2 class="experience-sub-title">Pre-Production</h2>
                     <div class="article-container">
                         <article>
                             <img 
-                            src="./assets/checkmark.png" 
+                            src="./assets/moviemagic.jpg" 
                             alt="Experience icon"
                             class="icon"
                             />
                             <div>
-                                <h3 class="subtitle">Short Films</h3>
-                                <p>8 total<br> 2 award-winners.</p>
+                                <h3 class="subtitle">Movie Magic</h3>
+                                <p>1 year</p>
                             </div>
                         </article>
                         <article>
                             <img 
-                            src="./assets/checkmark.png" 
+                            src="./assets/breakdownexpress.png" 
                             alt="Experience icon"
                             class="icon"
                             />
                             <div>
-                                <h3 class ="subtitle">Music Videos</h3>
-                                <p>3 total</p>
-                            </div>
-                        </article>
-                        <article>
-                            <img 
-                            src="./assets/checkmark.png" 
-                            alt="Experience icon"
-                            class="icon"
-                            />
-                            <div>
-                                <h3 class ="subtitle">Skits</h3>
-                                <p>Many.<br>My favorite creative exercise!</p>
+                                <h3 class ="subtitle">Breakdown Express</h3>
+                                <p>4 years</p>
                             </div>
                         </article>
                     </div>
@@ -218,7 +213,7 @@
                             />
                             <div>
                                 <h3 class ="subtitle">Adobe Premiere</h3>
-                                <p>8+ years</p>
+                                <p>10+ years</p>
                             </div>
                         </article>
                         <article>
@@ -229,7 +224,7 @@
                             />
                             <div>
                                 <h3 class ="subtitle">Adobe After Effects</h3>
-                                <p>4 years</p>
+                                <p>6 years</p>
                             </div>
                         </article>
                         <article>
@@ -240,7 +235,29 @@
                             />
                             <div>
                                 <h3 class ="subtitle">Adobe Photoshop</h3>
-                                <p>8+ years</p>
+                                <p>10+ years</p>
+                            </div>
+                        </article>
+                        <article>
+                            <img 
+                            src="./assets/mediacomposer.png" 
+                            alt="Experience icon"
+                            class="adobe-icon"
+                            />
+                            <div>
+                                <h3 class ="subtitle">AVID Media Composer</h3>
+                                <p>1 year</p>
+                            </div>
+                        </article>
+                        <article>
+                            <img 
+                            src="./assets/protools.svg" 
+                            alt="Experience icon"
+                            class="adobe-icon"
+                            />
+                            <div>
+                                <h3 class ="subtitle">AVID Pro Tools</h3>
+                                <p>1 year</p>
                             </div>
                         </article>
                     </div>
@@ -398,7 +415,7 @@
                 <div class="video-container">
                   <iframe
                     id="videoPlayer"
-                    src="https://www.youtube.com/embed/3XxwVR-W8_c?si=j5rVbKhuvv5MLt1G"
+                    src="https://www.youtube.com/embed/LxwtxfnXrc8?si=loZQ5p9HKZb9kNWY"
                     title="YouTube video player"
                     frameborder="0"
                     allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -408,13 +425,13 @@
 
                 <!-- Video Switch Buttons -->
                 <div class="btn-container">
-                  <button id = "btnVFX" class="btn btn-color-1" onclick="handleButtonClick(this); changeVideo('3XxwVR-W8_c')">VFX AND EDITING REEL</button>
+                  <button id = "btnVFX" class="btn btn-color-1" onclick="handleButtonClick(this); changeVideo('LxwtxfnXrc8?si=loZQ5p9HKZb9kNWY')">SHORT FILM: ALL THE WORDS I SHOULD HAVE SAID</button>
                   <button id ='btnRushVideo' class="btn btn-color-2" onclick="handleButtonClick(this); changeVideo('n_ELZviGCtY?si=P5gdyBdDb51W7VVE')">SHOWREEL</button>
-                  <button id = 'btnShortFilm'class="btn btn-color-2" onclick="handleButtonClick(this); changeVideo('YExxj8G_Gf8?si=Ec9n_4AXhOFG_QP_')">SHORT FILM: ASH AND BONE</button>
+                  <button id = 'btnShortFilm'class="btn btn-color-2" onclick="handleButtonClick(this); changeVideo('3XxwVR-W8_c')">VFX AND EDITING REEL</button>
                 </div> 
 
                 <div id="project-text" class="text-container-2">
-                    <p>This is my Editing and VFX reel! This reel highlights some of my favorite works from the past couple of years. I really wanted to highlight my editing style and rhythm with this reel. Some of my favorite techniques are to use digital editing and visual effects techniques to recreate the look of analog or other mediums. As you can see from the beginning of the reel, I created a 50’s film look, as well as a VHS found-footage look for two of my short films that called for a different look than the traditional crisp and sharp digital footage of the cameras I shoot with. These were some of my favorite edits, as it required some thinking outside the box on-set as well as in post on how exactly I could achieve the look I was going for.
+                    <p>Dialogueless short film I wrote and directed as the final for CTPR 506 Visual Expression taught by Bruce Block. It was a lot of fun focusing on using purely visuals to tell the story, and controlling the principles Bruce taught us to match the story. I particularly enjoyed using the motif of circles and playing with the contrast and affinity of color in this piece!
                     </p>
                 </div>
               </div>
@@ -747,14 +764,14 @@
         <h1 class="title">CONTACT ME</h1>
         <div class="contact-info-upper-container">
             <div class="contact-info-container">
-                <img src="/assets/email.png"
+                <img src="./assets/email.png"
                 alt="Email icon"
                 class="icon contact-icon"
                 />
                 <p><a href="mailto:ryan.ruiming.li@gmail.com">ryan.ruiming.li@gmail.com</a></p>
             </div>
             <div class="contact-info-container">
-                <img src="/assets/linkedin.png"
+                <img src="./assets/linkedin.png"
                 alt="LinkedIn icon"
                 class="icon contact-icon"
                 />
@@ -773,7 +790,7 @@
                 </ul>
             </div>
         </nav>
-        <p>Copyright &#169; 2024 Ryan Li. All Rights Reserved.</p>
+        <p>Copyright &#169; 2026 Ryan Li. All Rights Reserved.</p>
     </footer>
     <script src="script.js"></script>
 </body>
